@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
+import { basePath } from "./site-config";
 
 const nextConfig: NextConfig = {
   output: "export",
   trailingSlash: true,
-  basePath: process.env.GITHUB_PAGES === "true" ? "/baderin-energies-consulting" : "",
+  basePath,
   images: { unoptimized: true },
 };
 

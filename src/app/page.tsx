@@ -10,6 +10,7 @@ import pipelineDayPhoto from "./pipeline-day.jpg";
 import deckLiftingPhoto from "./deck-lifting.jpg";
 import weldingPhoto from "./pipeline-welding.jpg";
 import PhotoGallery from "./PhotoGallery";
+import { siteUrl } from "../../site-config";
 
 const sectionHref = (sectionId: string) => `#${sectionId}`;
 
@@ -44,6 +45,7 @@ const structuredData = {
   "@type": "ProfessionalService",
   name: "Baderin Energies Consulting",
   legalName: "BADERIN ENERGIES CONSULTING",
+  url: `${siteUrl}/`,
   description: "Independent oil, gas and energy consultancy led by Toyese Baderin, a project lead and installation engineer with 15 years of industry experience.",
   email: "rinenergies@gmail.com",
   telephone: "+47 97376046",
@@ -234,8 +236,8 @@ export default function Home() {
       </main>
 
       <footer>
-        <span>© 2026 Baderin Energies Consulting · Org. no. 938 732 078</span>
-        <span>All website content and images are protected by copyright.</span>
+        <span>© {new Date().getFullYear()} Baderin Energies Consulting · Org. no. 938 732 078</span>
+        <span>All rights reserved.</span>
       </footer>
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />

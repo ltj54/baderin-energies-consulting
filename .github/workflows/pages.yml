@@ -1,4 +1,4 @@
-name: Publish first preview to GitHub Pages
+name: Publish website to GitHub Pages
 on:
   push:
     branches: [main]
@@ -13,6 +13,9 @@ concurrency:
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
+    env:
+      GITHUB_PAGES: 'true'
+      SITE_URL: ${{ vars.SITE_URL }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -23,7 +26,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: GITHUB_PAGES=true npm run build
+      - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
